@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第8章：ループ完全辞書 | Unity＋C#究極辞書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.85;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#312e81);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:28px; }
+header p{ color:#c7d2fe; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:64px; }
+
+h2{
+  border-left:6px solid #6366f1;
+  padding-left:14px;
+}
+
+.note{
+  background:#eef2ff;
+  border-left:6px solid #6366f1;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.warn{
+  background:#fff7ed;
+  border-left:6px solid #f97316;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:14px;
+  overflow-x:auto;
+}
+
+code{ font-family:Consolas,monospace; }
+
+.keyword{ color:#93c5fd; }
+.type{ color:#f9a8d4; }
+.func{ color:#86efac; }
+.value{ color:#fde68a; }
+.comment{ color:#64748b; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>第8章：ループ（繰り返し）完全辞書</h1>
+<p>
+<strong>「同じ処理を何回もやる」</strong>を  
+Scratchとの対応・CPUの思考順・1行ずつ分解で理解する章。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>8-1. ループって何者？</h2>
+
+<p>
+<strong>ループ = 同じ処理を条件が満たされる間くり返す仕組み</strong>
+</p>
+
+<p>Scratchで言うと：</p>
+
+<div class="note">
+「〜回繰り返す」<br>
+「ずっと繰り返す」
+</div>
+
+<p>C#では主に次の3種類：</p>
+
+<ul>
+<li><strong>for</strong>：回数が決まっている</li>
+<li><strong>foreach</strong>：リストの中身を全部見る</li>
+<li><strong>while</strong>：条件が true の間続く</li>
+</ul>
+</section>
+
+<section>
+<h2>8-2. for文 完全分解（最重要）</h2>
+
+<pre><code><span class="keyword">for</span> (<span class="type">int</span> i = <span class="value">0</span>; i < stations.Count; i++)
+{
+    Debug.Log(stations[i]);
+}
+</code></pre>
+
+<p>1行ずつ意味を分解：</p>
+
+<ul>
+<li><code>int i = 0</code>：カウンタ変数を0で作る</li>
+<li><code>i < stations.Count</code>：この条件が true の間続く</li>
+<li><code>i++</code>：1回ごとに i を1増やす</li>
+<li><code>stations[i]</code>：i番目の要素（0始まり）</li>
+</ul>
+
+<div class="note">
+👉 Scratchの  
+「i を 1 から リストの長さ まで」  
+を C# 流に書いたもの
+</div>
+</section>
+
+<section>
+<h2>8-3. for文の内部思考順</h2>
+
+<ol>
+<li>int i = 0 を実行（最初だけ）</li>
+<li>条件 <code>i &lt; Count</code> を評価</li>
+<li>true → 中身実行</li>
+<li>i++ 実行</li>
+<li>②に戻る</li>
+</ol>
+
+<div class="warn">
+条件を間違えると<br>
+無限ループ or 一度も実行されない
+</div>
+</section>
+
+<section>
+<h2>8-4. foreach（List専用・超安全）</h2>
+
+<pre><code><span class="keyword">foreach</span> (<span class="type">string</span> s <span class="keyword">in</span> stations)
+{
+    Debug.Log(s);
+}
+</code></pre>
+
+<p>意味分解：</p>
+
+<ul>
+<li><code>string s</code>：中身1個分の箱</li>
+<li><code>in stations</code>：stations の中を順に見る</li>
+<li>i や Count を自分で管理しない</li>
+</ul>
+
+<div class="note">
+👉 「Listを最初から最後までなめる」専用構文
+</div>
+</section>
+
+<section>
+<h2>8-5. for と foreach の使い分け</h2>
+
+<ul>
+<li><strong>for</strong>：インデックスが必要／途中で止めたい</li>
+<li><strong>foreach</strong>：全部見るだけ／安全重視</li>
+</ul>
+
+<div class="warn">
+foreach中に Add / Remove は基本NG  
+（実行時エラーの原因）
+</div>
+</section>
+
+<section>
+<h2>8-6. while文（条件ループ）</h2>
+
+<pre><code><span class="keyword">while</span> (isRunning)
+{
+    Debug.Log(<span class="value">"動作中"</span>);
+}
+</code></pre>
+
+<ul>
+<li>条件が true の間ずっと続く</li>
+<li>条件が false になる処理が必須</li>
+</ul>
+
+<div class="warn">
+条件が変わらないと<br>
+無限ループになる
+</div>
+</section>
+
+<section>
+<h2>8-7. break（途中で抜ける）</h2>
+
+<pre><code><span class="keyword">for</span> (<span class="type">int</span> i = <span class="value">0</span>; i < stations.Count; i++)
+{
+    <span class="keyword">if</span> (stations[i] == <span class="value">"C"</span>)
+    {
+        <span class="keyword">break</span>;
+    }
+}
+</code></pre>
+
+<ul>
+<li><code>break</code>：ループを即終了</li>
+</ul>
+
+<div class="note">
+👉 「見つかったら終わり」に最適
+</div>
+</section>
+
+<section>
+<h2>8-8. continue（次の周へ）</h2>
+
+<pre><code><span class="keyword">for</span> (<span class="type">int</span> i = <span class="value">0</span>; i < stations.Count; i++)
+{
+    <span class="keyword">if</span> (stations[i] == <span class="value">"B"</span>)
+    {
+        <span class="keyword">continue</span>;
+    }
+    Debug.Log(stations[i]);
+}
+</code></pre>
+
+<ul>
+<li><code>continue</code>：その周だけスキップ</li>
+</ul>
+</section>
+
+<section>
+<h2>8-9. 自動改札ゲームとの関係</h2>
+
+<pre><code><span class="keyword">foreach</span> (<span class="type">string</span> next <span class="keyword">in</span> routes[from])
+{
+    Debug.Log(next);
+}
+</code></pre>
+
+<p>意味：</p>
+
+<ul>
+<li>出発駅から行ける駅を全部表示</li>
+<li>路線案内・デバッグに必須</li>
+</ul>
+</section>
+
+<section>
+<h2>✏ 演習（クイズ）</h2>
+
+<p><strong>Q1.</strong> 次のコードは何回 Debug.Log される？</p>
+
+<pre><code><span class="keyword">for</span> (<span class="type">int</span> i = <span class="value">0</span>; i < <span class="value">3</span>; i++)
+{
+    Debug.Log(i);
+}
+</code></pre>
+
+<p><strong>Q2.</strong> Listの中身を全部表示したいとき安全なのは？</p>
+
+<ul>
+<li>A) for</li>
+<li>B) foreach</li>
+</ul>
+
+<div class="note">
+答え：Q1 → 3回（0,1,2） / Q2 → B
+</div>
+</section>
+
+<section>
+<h2>まとめ（ここだけ覚えればOK）</h2>
+
+<ul>
+<li>for = 回数管理</li>
+<li>foreach = List全走査</li>
+<li>while = 条件ループ</li>
+<li>break = 抜ける</li>
+<li>continue = 飛ばす</li>
+</ul>
+</section>
+
+</main>
+
+</body>
+</html>

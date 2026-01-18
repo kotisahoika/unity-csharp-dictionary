@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第2章：データ型 完全辞書｜Unity＋C#究極辞書</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --accent:#6366f1;
+  --accent-soft:#eef2ff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --code-bg:#0b1020;
+  --code-text:#e5e7eb;
+  --kw:#818cf8;
+  --type:#34d399;
+  --str:#fca5a5;
+  --num:#fde68a;
+  --comment:#9ca3af;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.9;
+}
+
+header{
+  background:#020617;
+  color:white;
+  padding:28px;
+}
+
+header h1{margin:0;font-size:26px;}
+header p{margin-top:6px;color:#c7d2fe;}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:28px;
+}
+
+section{
+  background:var(--card);
+  border-radius:18px;
+  padding:28px;
+  margin-bottom:36px;
+  box-shadow:0 10px 28px rgba(0,0,0,.06);
+}
+
+h2{
+  margin-top:0;
+  border-left:6px solid var(--accent);
+  padding-left:14px;
+}
+
+h3{
+  margin-top:28px;
+}
+
+pre{
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:18px;
+  border-radius:14px;
+  overflow:auto;
+}
+
+.code .kw{color:var(--kw)}
+.code .type{color:var(--type)}
+.code .str{color:var(--str)}
+.code .num{color:var(--num)}
+.code .com{color:var(--comment)}
+
+.note{
+  background:var(--accent-soft);
+  padding:16px;
+  border-left:6px solid var(--accent);
+  border-radius:12px;
+  margin-top:18px;
+}
+
+.warn{
+  background:#fee2e2;
+  padding:16px;
+  border-left:6px solid #ef4444;
+  border-radius:12px;
+  margin-top:18px;
+}
+
+.quiz{
+  background:#f0fdf4;
+  border-left:6px solid #22c55e;
+  padding:18px;
+  border-radius:12px;
+  margin-top:24px;
+}
+
+.back{
+  margin-top:40px;
+  text-align:right;
+}
+
+a{color:var(--accent);text-decoration:none;font-weight:600;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>第2章：データ型 完全辞書</h1>
+  <p>「箱の種類」をすべて理解する</p>
+</header>
+
+<main>
+
+<section>
+<h2>2-1. データ型とは何か</h2>
+
+<p>
+データ型とは、<strong>箱の種類</strong>。
+</p>
+
+<p>
+C#では、すべての変数は
+</p>
+
+<ul>
+  <li>どんな種類のデータを入れるか</li>
+  <li>何が入ってよくて、何がダメか</li>
+</ul>
+
+<p>
+を <strong>事前に宣言</strong> しなければならない。
+</p>
+
+<div class="note">
+Scratchの「なんでも入る箱」は、C#には存在しない
+</div>
+</section>
+
+<section>
+<h2>2-2. int（整数型）</h2>
+
+<pre class="code"><span class="type">int</span> x = <span class="num">5</span>;</pre>
+
+<ul>
+  <li><strong>int</strong>：整数しか入らない箱を作る</li>
+  <li><strong>x</strong>：箱の名前</li>
+  <li><strong>=</strong>：代入</li>
+  <li><strong>5</strong>：整数リテラル</li>
+</ul>
+
+<h3>入るもの</h3>
+<ul>
+  <li>-10</li>
+  <li>0</li>
+  <li>42</li>
+</ul>
+
+<h3>入らないもの</h3>
+<ul>
+  <li>3.14（小数）</li>
+  <li>"5"（文字）</li>
+</ul>
+
+<pre class="code"><span class="type">int</span> a = <span class="num">3.5</span>; <span class="com">// ❌ 小数は入らない</span></pre>
+
+<div class="warn">
+int は「数値」ではなく「整数専用」
+</div>
+</section>
+
+<section>
+<h2>2-3. float / double / decimal（小数型）</h2>
+
+<pre class="code">
+<span class="type">float</span> f = <span class="num">3.14</span>f;
+<span class="type">double</span> d = <span class="num">3.14</span>;
+<span class="type">decimal</span> m = <span class="num">3.14</span>m;
+</pre>
+
+<h3>それぞれの意味</h3>
+
+<ul>
+  <li><strong>float</strong>：軽い・誤差あり（Unity標準）</li>
+  <li><strong>double</strong>：より高精度</li>
+  <li><strong>decimal</strong>：金額用・誤差ほぼなし</li>
+</ul>
+
+<div class="note">
+Unityの位置・速度・移動量は <strong>float</strong> が基本
+</div>
+
+<div class="warn">
+f や m を付け忘れると「型が違う」エラーになる
+</div>
+</section>
+
+<section>
+<h2>2-4. string（文字列型）</h2>
+
+<pre class="code"><span class="type">string</span> station = <span class="str">"Tokyo"</span>;</pre>
+
+<ul>
+  <li>" " で囲まれた文字の集まり</li>
+  <li>1文字でも100文字でもOK</li>
+</ul>
+
+<pre class="code">
+<span class="type">string</span> a = <span class="str">"5"</span>; <span class="com">// 文字としての 5</span>
+<span class="type">int</span> b = <span class="num">5</span>;     <span class="com">// 数としての 5</span>
+</pre>
+
+<div class="note">
+見た目が同じでも、中身の意味が違う
+</div>
+</section>
+
+<section>
+<h2>2-5. char（1文字専用）</h2>
+
+<pre class="code"><span class="type">char</span> c = <span class="str">'A'</span>;</pre>
+
+<ul>
+  <li>' '（シングルクォート）</li>
+  <li>1文字だけ</li>
+</ul>
+
+<pre class="code"><span class="type">char</span> c = <span class="str">'AB'</span>; <span class="com">// ❌ 2文字は不可</span></pre>
+</section>
+
+<section>
+<h2>2-6. bool（真偽型）</h2>
+
+<pre class="code"><span class="type">bool</span> canGo = <span class="kw">true</span>;</pre>
+
+<ul>
+  <li>true または false のみ</li>
+  <li>条件分岐専用</li>
+</ul>
+
+<pre class="code">
+<span class="kw">if</span> (canGo)
+{
+    Debug.Log(<span class="str">"通れる"</span>);
+}
+</pre>
+
+<div class="note">
+bool は if のために存在する型
+</div>
+</section>
+
+<section>
+<h2>2-7. null（何も指していない）</h2>
+
+<pre class="code"><span class="type">string</span> s = <span class="kw">null</span>;</pre>
+
+<ul>
+  <li>空文字 "" とは違う</li>
+  <li>箱はあるが中身が存在しない</li>
+</ul>
+
+<pre class="code">s.Length; <span class="com">// ❌ NullReferenceException</span></pre>
+
+<div class="warn">
+null は「何もない」のではなく「何も指していない」
+</div>
+</section>
+
+<section>
+<h2>✏ 練習問題（理解確認）</h2>
+
+<p><strong>Q1.</strong> 次のうち、int に代入できるものは？</p>
+<ul>
+  <li>A) 3.14</li>
+  <li>B) "5"</li>
+  <li>C) 5</li>
+</ul>
+
+<p><strong>Q2.</strong> 次のコードがエラーになる理由を書け</p>
+
+<pre class="code">
+<span class="type">string</span> s = <span class="num">10</span>;
+</pre>
+
+</section>
+
+<div class="back">
+  <a href="../index.html">← 目次に戻る</a>
+</div>
+
+</main>
+
+</body>
+</html>

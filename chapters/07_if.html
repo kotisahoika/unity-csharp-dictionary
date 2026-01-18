@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第7章：if文の真偽評価 | Unity＋C#究極辞書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.85;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#312e81);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:28px; }
+header p{ color:#c7d2fe; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:64px; }
+
+h2{
+  border-left:6px solid #6366f1;
+  padding-left:14px;
+}
+
+.note{
+  background:#eef2ff;
+  border-left:6px solid #6366f1;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.warn{
+  background:#fff7ed;
+  border-left:6px solid #f97316;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:14px;
+  overflow-x:auto;
+}
+
+code{ font-family:Consolas,monospace; }
+
+.keyword{ color:#93c5fd; }
+.type{ color:#f9a8d4; }
+.func{ color:#86efac; }
+.value{ color:#fde68a; }
+.comment{ color:#64748b; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>第7章：if文の真偽評価（内部視点で理解する）</h1>
+<p>
+「条件式が true / false になるってどういうこと？」を  
+<strong>CPUの思考順そのまま</strong> に分解する章。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>7-1. if文って何者？</h2>
+
+<p>
+<strong>if文 = 条件が true のときだけ処理を実行する分岐</strong>
+</p>
+
+<p>Scratchで言うと：</p>
+
+<div class="note">
+「もし〜なら」ブロック
+</div>
+
+<p>C#ではこう書く：</p>
+
+<pre><code><span class="keyword">if</span> (<span class="value">true</span>)
+{
+    Debug.Log(<span class="value">"実行される"</span>);
+}
+</code></pre>
+
+<div class="note">
+👉 if の丸カッコの中には <strong>必ず bool</strong> が入る
+</div>
+</section>
+
+<section>
+<h2>7-2. if の中で起きている思考順</h2>
+
+<pre><code><span class="keyword">if</span> (a > b)
+{
+    Debug.Log(<span class="value">"aはbより大きい"</span>);
+}
+</code></pre>
+
+<p>内部では次の順で評価される：</p>
+
+<ol>
+<li><code>a > b</code> を計算</li>
+<li>結果は <code>true</code> または <code>false</code></li>
+<li>true → 中に入る</li>
+<li>false → スキップ</li>
+</ol>
+
+<div class="note">
+👉 if文は「条件を評価しているだけ」
+</div>
+</section>
+
+<section>
+<h2>7-3. 比較演算子 完全対応表</h2>
+
+<pre><code>a == b   <span class="comment">// 等しい</span>
+a != b   <span class="comment">// 等しくない</span>
+a >  b   <span class="comment">// より大きい</span>
+a <  b   <span class="comment">// より小さい</span>
+a >= b   <span class="comment">// 以上</span>
+a <= b   <span class="comment">// 以下</span>
+</code></pre>
+
+<div class="warn">
+❌ <code>=</code> は代入  
+⭕ <code>==</code> が比較
+</div>
+</section>
+
+<section>
+<h2>7-4. bool変数をそのまま使う</h2>
+
+<pre><code><span class="type">bool</span> canGo = <span class="value">true</span>;
+
+<span class="keyword">if</span> (canGo)
+{
+    Debug.Log(<span class="value">"通過OK"</span>);
+}
+</code></pre>
+
+<ul>
+<li><code>canGo</code> 自体が bool</li>
+<li><code>== true</code> は不要</li>
+</ul>
+</section>
+
+<section>
+<h2>7-5. 論理演算子（AND / OR）</h2>
+
+<pre><code><span class="keyword">if</span> (hasTicket && isCorrectRoute)
+{
+    Debug.Log(<span class="value">"通過"</span>);
+}
+</code></pre>
+
+<ul>
+<li><code>&&</code>：両方 true なら true</li>
+<li><code>||</code>：どちらか true なら true</li>
+</ul>
+
+<pre><code><span class="comment">// NOT</span>
+<span class="keyword">if</span> (!isBlocked)
+{
+    Debug.Log(<span class="value">"進める"</span>);
+}
+</code></pre>
+</section>
+
+<section>
+<h2>7-6. if + メソッド（超重要）</h2>
+
+<pre><code><span class="keyword">if</span> (<span class="func">CanPass</span>(from, to))
+{
+    OpenGate();
+}
+</code></pre>
+
+<p>内部処理：</p>
+
+<ol>
+<li><code>CanPass(from,to)</code> を実行</li>
+<li>結果は bool</li>
+<li>true → ifの中へ</li>
+</ol>
+
+<div class="note">
+👉 if文は「boolを返すメソッド」と最高に相性がいい
+</div>
+</section>
+
+<section>
+<h2>7-7. else / else if</h2>
+
+<pre><code><span class="keyword">if</span> (age >= <span class="value">18</span>)
+{
+    Debug.Log(<span class="value">"大人"</span>);
+}
+<span class="keyword">else</span>
+{
+    Debug.Log(<span class="value">"未成年"</span>);
+}
+</code></pre>
+
+<p><code>else if</code> は条件の追加：</p>
+
+<pre><code><span class="keyword">if</span> (score >= <span class="value">80</span>)
+{
+    Debug.Log(<span class="value">"A"</span>);
+}
+<span class="keyword">else if</span> (score >= <span class="value">60</span>)
+{
+    Debug.Log(<span class="value">"B"</span>);
+}
+<span class="keyword">else</span>
+{
+    Debug.Log(<span class="value">"C"</span>);
+}
+</code></pre>
+</section>
+
+<section>
+<h2>7-8. return と if の関係</h2>
+
+<pre><code><span class="type">bool</span> <span class="func">IsValid</span>(<span class="type">int</span> x)
+{
+    <span class="keyword">if</span> (x < <span class="value">0</span>)
+    {
+        <span class="keyword">return</span> <span class="value">false</span>;
+    }
+
+    <span class="keyword">return</span> <span class="value">true</span>;
+}
+</code></pre>
+
+<div class="note">
+👉 if + return = 早期終了  
+👉 読みやすく、バグりにくい
+</div>
+</section>
+
+<section>
+<h2>7-9. 自動改札ゲームでの if</h2>
+
+<pre><code><span class="keyword">if</span> (routes[from].Contains(to))
+{
+    Debug.Log(<span class="value">"改札通過"</span>);
+}
+<span class="keyword">else</span>
+{
+    Debug.Log(<span class="value">"行けません"</span>);
+}
+</code></pre>
+
+<p>完全分解：</p>
+
+<ul>
+<li><code>routes[from]</code>：出発駅の行き先</li>
+<li><code>Contains(to)</code>：目的地チェック</li>
+<li>結果が bool → if判定</li>
+</ul>
+</section>
+
+<section>
+<h2>✏ 演習（クイズ）</h2>
+
+<p><strong>Q1.</strong> 次の if 文で中に入る条件は？</p>
+
+<pre><code><span class="keyword">if</span> (a != b && a > <span class="value">0</span>)</code></pre>
+
+<p><strong>Q2.</strong> 次のコードは何回 Debug.Log が実行される？</p>
+
+<pre><code><span class="keyword">if</span> (<span class="value">false</span>)
+{
+    Debug.Log(<span class="value">"A"</span>);
+}
+<span class="keyword">else</span>
+{
+    Debug.Log(<span class="value">"B"</span>);
+}
+</code></pre>
+
+<div class="note">
+答え：1回（"B"）
+</div>
+</section>
+
+<section>
+<h2>まとめ（ここだけ覚えればOK）</h2>
+
+<ul>
+<li>if の中は必ず bool</li>
+<li>条件式は評価されるだけ</li>
+<li>比較演算子と論理演算子を区別</li>
+<li>boolメソッドと組み合わせると最強</li>
+</ul>
+</section>
+
+</main>
+
+</body>
+</html>

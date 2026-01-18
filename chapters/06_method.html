@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第6章：メソッド完全分解 | Unity＋C#究極辞書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.85;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#312e81);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:28px; }
+header p{ color:#c7d2fe; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:64px; }
+
+h2{
+  border-left:6px solid #6366f1;
+  padding-left:14px;
+}
+
+.note{
+  background:#eef2ff;
+  border-left:6px solid #6366f1;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.warn{
+  background:#fff7ed;
+  border-left:6px solid #f97316;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:14px;
+  overflow-x:auto;
+}
+
+code{ font-family:Consolas,monospace; }
+
+.keyword{ color:#93c5fd; }
+.type{ color:#f9a8d4; }
+.func{ color:#86efac; }
+.value{ color:#fde68a; }
+.comment{ color:#64748b; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>第6章：メソッド（関数）完全分解</h1>
+<p>
+Scratch経験者が一番つまずく  
+<strong>「引数？戻り値？return？」</strong>を  
+1行ずつ・思考の流れごと解剖する章。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>6-1. メソッドって何者？</h2>
+
+<p>
+<strong>メソッド = 処理に名前を付けたもの</strong>
+</p>
+
+<p>Scratchで言うと：</p>
+
+<div class="note">
+「ブロック定義」<br>
+入力があって、処理して、結果を返す
+</div>
+
+<p>C#ではこう：</p>
+
+<pre><code><span class="type">int</span> <span class="func">Add</span>(<span class="type">int</span> a, <span class="type">int</span> b)
+{
+    <span class="keyword">return</span> a + b;
+}
+</code></pre>
+
+</section>
+
+<section>
+<h2>6-2. メソッド宣言を1語ずつ分解</h2>
+
+<pre><code><span class="type">bool</span> <span class="func">CanGo</span>(<span class="type">string</span> from, <span class="type">string</span> to)
+{
+    <span class="keyword">return</span> <span class="value">true</span>;
+}
+</code></pre>
+
+<ul>
+<li><code class="type">bool</code>：戻り値の型（結果の種類）</li>
+<li><code class="func">CanGo</code>：メソッド名</li>
+<li><code>(string from, string to)</code>：引数（入力）</li>
+<li><code>{ }</code>：処理の中身</li>
+<li><code>return</code>：結果を呼び出し元に返す</li>
+</ul>
+
+<div class="note">
+👉 「from と to を受け取って、行けるかどうか true / false を返す」
+</div>
+</section>
+
+<section>
+<h2>6-3. 引数（パラメータ）とは？</h2>
+
+<pre><code><span class="type">void</span> <span class="func">PrintStation</span>(<span class="type">string</span> station)
+{
+    Debug.Log(station);
+}
+</code></pre>
+
+<ul>
+<li><code>station</code>：外から渡される値</li>
+<li>メソッド内では普通の変数</li>
+</ul>
+
+<p>呼び出す側：</p>
+
+<pre><code><span class="func">PrintStation</span>(<span class="value">"A"</span>);</code></pre>
+
+<div class="note">
+👉 「"A" が station に入ってから処理が始まる」
+</div>
+</section>
+
+<section>
+<h2>6-4. 戻り値（return）の正体</h2>
+
+<pre><code><span class="type">int</span> <span class="func">Double</span>(<span class="type">int</span> x)
+{
+    <span class="keyword">return</span> x * <span class="value">2</span>;
+}
+</code></pre>
+
+<p>呼び出し側：</p>
+
+<pre><code><span class="type">int</span> result = <span class="func">Double</span>(<span class="value">3</span>);
+</code></pre>
+
+<ul>
+<li><code>Double(3)</code> の結果は <strong>6</strong></li>
+<li>return は「式の結果」</li>
+</ul>
+
+<div class="warn">
+return の型と<br>
+メソッドの戻り値型は<br>
+必ず一致しなければならない
+</div>
+</section>
+
+<section>
+<h2>6-5. boolメソッド（判定専用関数）</h2>
+
+<pre><code><span class="type">bool</span> <span class="func">IsAdult</span>(<span class="type">int</span> age)
+{
+    <span class="keyword">return</span> age >= <span class="value">18</span>;
+}
+</code></pre>
+
+<ul>
+<li><code>age >= 18</code> の結果は bool</li>
+<li>if文に直結できる</li>
+</ul>
+
+<pre><code><span class="keyword">if</span> (<span class="func">IsAdult</span>(<span class="value">20</span>))
+{
+    Debug.Log(<span class="value">"大人"</span>);
+}
+</code></pre>
+
+<div class="note">
+👉 判定ロジックは boolメソッドに逃がすと神
+</div>
+</section>
+
+<section>
+<h2>6-6. voidメソッド</h2>
+
+<pre><code><span class="type">void</span> <span class="func">OpenGate</span>()
+{
+    Debug.Log(<span class="value">"改札が開いた"</span>);
+}
+</code></pre>
+
+<ul>
+<li><code>void</code> = 戻り値なし</li>
+<li>処理だけを行う</li>
+</ul>
+
+<div class="warn">
+voidメソッドに return 値は書けない
+</div>
+</section>
+
+<section>
+<h2>6-7. return の挙動（即終了）</h2>
+
+<pre><code><span class="type">bool</span> <span class="func">Check</span>(<span class="type">int</span> x)
+{
+    <span class="keyword">if</span> (x < <span class="value">0</span>)
+    {
+        <span class="keyword">return</span> <span class="value">false</span>;
+    }
+
+    <span class="keyword">return</span> <span class="value">true</span>;
+}
+</code></pre>
+
+<ul>
+<li>return が実行された瞬間に終了</li>
+<li>下のコードは実行されない</li>
+</ul>
+</section>
+
+<section>
+<h2>6-8. 自動改札ゲームとの関係</h2>
+
+<pre><code><span class="type">bool</span> <span class="func">CanPass</span>(<span class="type">string</span> from, <span class="type">string</span> to)
+{
+    <span class="keyword">return</span> routes[from].Contains(to);
+}
+</code></pre>
+
+<p>1行完全解剖：</p>
+
+<ul>
+<li><code>routes[from]</code>：出発駅から行ける駅</li>
+<li><code>Contains(to)</code>：目的地が含まれているか</li>
+<li><code>return</code>：true / false を返す</li>
+</ul>
+
+<div class="note">
+👉 if文と組み合わせて「改札判定」が完成
+</div>
+</section>
+
+<section>
+<h2>✏ 演習（クイズ）</h2>
+
+<p><strong>Q1.</strong> 次のメソッドの戻り値の型は？</p>
+
+<pre><code>bool IsEmpty(string s)
+{
+    return s == "";
+}</code></pre>
+
+<p><strong>Q2.</strong> 次のコードがエラーになる理由は？</p>
+
+<pre><code>int Test()
+{
+    return "A";
+}</code></pre>
+
+<div class="note">
+答え：戻り値の型が一致していない
+</div>
+</section>
+
+<section>
+<h2>まとめ（ここだけ覚えればOK）</h2>
+
+<ul>
+<li>メソッド = 処理に名前を付ける</li>
+<li>引数 = 入力</li>
+<li>戻り値 = 結果</li>
+<li>boolメソッドは判定用</li>
+<li>return は即終了</li>
+</ul>
+</section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第5章：Dictionary 完全辞書 | Unity＋C#究極辞書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.8;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#1e293b);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{
+  margin:0;
+  font-size:28px;
+}
+
+header p{
+  color:#c7d2fe;
+  max-width:900px;
+}
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{
+  margin-bottom:56px;
+}
+
+h2{
+  border-left:6px solid #6366f1;
+  padding-left:14px;
+}
+
+.note{
+  background:#eef2ff;
+  border-left:6px solid #6366f1;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.warn{
+  background:#fff7ed;
+  border-left:6px solid #f97316;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+code{
+  background:#020617;
+  color:#e5e7eb;
+  padding:4px 6px;
+  border-radius:6px;
+  font-family:Consolas,monospace;
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:14px;
+  overflow-x:auto;
+}
+
+.keyword{ color:#93c5fd; }
+.type{ color:#f9a8d4; }
+.func{ color:#86efac; }
+.comment{ color:#64748b; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>第5章：Dictionary（ディクショナリ）完全辞書</h1>
+<p>
+Scratch経験者向けに、<strong>「対応表」「辞書」「駅→行ける駅」</strong>として<br>
+Dictionary を 1行ずつ意味分解して理解する章。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>5-1. Dictionaryって何者？</h2>
+
+<p>
+<strong>Dictionary =「キー」と「値」を1対1で結びつける箱</strong>
+</p>
+
+<p>Scratchで言うと：</p>
+
+<div class="note">
+駅名 → 行ける駅リスト<br>
+「B」→「C」「D」
+</div>
+
+<p>C# / Unityでの正体：</p>
+
+<pre><code><span class="type">Dictionary</span>&lt;<span class="type">string</span>, <span class="type">List</span>&lt;<span class="type">string</span>&gt;&gt; routes;
+</code></pre>
+
+<p>意味を1つずつ分解すると：</p>
+
+<ul>
+<li><code>Dictionary</code>：対応表を使います</li>
+<li><code>&lt;string, List&lt;string&gt;&gt;</code>：  
+  <ul>
+    <li>キーは <strong>string（駅名）</strong></li>
+    <li>値は <strong>List&lt;string&gt;（行ける駅の一覧）</strong></li>
+  </ul>
+</li>
+<li><code>routes</code>：対応表の名前</li>
+</ul>
+
+<div class="note">
+👉 「駅名 → 行ける駅のリスト」<br>
+👉 路線の分岐を表すための最強構造
+</div>
+</section>
+
+<section>
+<h2>5-2. Dictionaryを作る（new）</h2>
+
+<pre><code><span class="type">Dictionary</span>&lt;<span class="type">string</span>, <span class="type">List</span>&lt;<span class="type">string</span>&gt;&gt; routes
+  = <span class="keyword">new</span> <span class="type">Dictionary</span>&lt;<span class="type">string</span>, <span class="type">List</span>&lt;<span class="type">string</span>&gt;&gt;();
+</code></pre>
+
+<ul>
+<li><code>new</code>：実体を作る（箱を現実に用意）</li>
+<li>これを忘れると <strong>NullReferenceException</strong></li>
+</ul>
+
+<div class="warn">
+❌ 宣言しただけでは使えない  
+<br>⭕ <code>new</code> して初めて使える
+</div>
+</section>
+
+<section>
+<h2>5-3. データを入れる（キーと値）</h2>
+
+<pre><code>routes[<span class="comment">"B"</span>] = <span class="keyword">new</span> <span class="type">List</span>&lt;<span class="type">string</span>&gt;{ <span class="comment">"C"</span>, <span class="comment">"D"</span> };
+</code></pre>
+
+<p>1行ずつ意味を分解：</p>
+
+<ul>
+<li><code>routes["B"]</code>：キー「B」の場所</li>
+<li><code>=</code>：右側を代入</li>
+<li><code>new List&lt;string&gt;</code>：行ける駅リストを作る</li>
+<li><code>{"C","D"}</code>：初期データ</li>
+</ul>
+
+<div class="note">
+👉 「B駅からは C と D に行ける」
+</div>
+</section>
+
+<section>
+<h2>5-4. 値を取り出す</h2>
+
+<pre><code><span class="type">List</span>&lt;<span class="type">string</span>&gt; nextStations = routes[<span class="comment">"B"</span>];
+</code></pre>
+
+<ul>
+<li><code>routes["B"]</code>：B駅の行き先一覧</li>
+<li>結果は <code>List&lt;string&gt;</code></li>
+</ul>
+
+<pre><code><span class="comment">// 中身を見る</span>
+foreach (<span class="type">string</span> s in routes[<span class="comment">"B"</span>])
+{
+    Debug.Log(s);
+}
+</code></pre>
+</section>
+
+<section>
+<h2>5-5. 存在チェック（超重要）</h2>
+
+<pre><code><span class="keyword">if</span> (routes.<span class="func">ContainsKey</span>(<span class="comment">"A"</span>))
+{
+    Debug.Log(<span class="comment">"A駅は登録済み"</span>);
+}
+</code></pre>
+
+<ul>
+<li><code>ContainsKey</code>：キーが存在するか</li>
+<li>存在しないキーを使うと例外が出る</li>
+</ul>
+
+<div class="warn">
+Dictionaryは<br>
+❌ 存在しないキーを参照すると即クラッシュ
+</div>
+</section>
+
+<section>
+<h2>5-6. 自動改札ゲームとの関係（核心）</h2>
+
+<pre><code><span class="keyword">if</span> (routes[from].<span class="func">Contains</span>(to))
+{
+    <span class="comment">// 通過OK</span>
+}
+</code></pre>
+
+<p>意味を完全分解：</p>
+
+<ul>
+<li><code>routes[from]</code>：出発駅から行ける駅一覧</li>
+<li><code>Contains(to)</code>：目的地が含まれているか</li>
+<li><code>if</code>：trueなら通す</li>
+</ul>
+
+<div class="note">
+👉 これが「切符判定ロジック」の心臓部
+</div>
+</section>
+
+<section>
+<h2>✏ 演習（クイズ）</h2>
+
+<p><strong>Q1.</strong> 次のコードの意味を説明せよ</p>
+
+<pre><code>routes["C"] = new List&lt;string&gt;{ "D" };</code></pre>
+
+<p><strong>Q2.</strong> 次のコードがエラーになる理由は？</p>
+
+<pre><code>Dictionary&lt;string,int&gt; d = null;
+d["A"] = 1;</code></pre>
+
+<div class="note">
+答えは「new されていない」
+</div>
+</section>
+
+<section>
+<h2>まとめ（ここだけ覚えればOK）</h2>
+
+<ul>
+<li>Dictionary = 対応表</li>
+<li>キー → 値 の1対1</li>
+<li>値に List を使うと分岐表現できる</li>
+<li>ContainsKey を必ず意識</li>
+</ul>
+</section>
+
+</main>
+
+</body>
+</html>

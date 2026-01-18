@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第10章：エラー完全辞典 | Unity＋C#究極辞書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.9;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#7c2d12);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:28px; }
+header p{ color:#fed7aa; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:56px; }
+
+h2{
+  border-left:6px solid #f97316;
+  padding-left:14px;
+}
+
+ul{
+  list-style:none;
+  padding:0;
+}
+
+li{
+  background:white;
+  margin:12px 0;
+  padding:18px 20px;
+  border-radius:14px;
+  box-shadow:0 6px 16px rgba(0,0,0,.06);
+}
+
+li a{
+  text-decoration:none;
+  color:#0f172a;
+  font-weight:600;
+}
+
+li a:hover{
+  color:#ea580c;
+}
+
+.tag{
+  display:inline-block;
+  background:#fff7ed;
+  color:#c2410c;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:13px;
+  margin-left:10px;
+}
+
+.note{
+  background:#fff7ed;
+  border-left:6px solid #f97316;
+  padding:18px;
+  border-radius:14px;
+  margin-top:24px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>第10章：エラー完全辞典</h1>
+<p>
+<strong>1エラー＝1ページ。</strong><br>
+「出た瞬間にここを見る」ための  
+<strong>Unity＋C#初心者専用エラー図鑑</strong>。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>この章の使い方</h2>
+
+<div class="note">
+<ul>
+<li>① コンソールの赤文字を読む</li>
+<li>② 名前が一致するエラーをクリック</li>
+<li>③ 原因 → ダメな例 → 正しい書き方を確認</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>最優先で覚える致命的エラー</h2>
+
+<ul>
+<li>
+<a href="errors/nullreference.html">
+NullReferenceException
+</a>
+<span class="tag">最頻出</span>
+</li>
+
+<li>
+<a href="errors/indexoutofrange.html">
+IndexOutOfRangeException
+</a>
+<span class="tag">List/配列</span>
+</li>
+
+<li>
+<a href="errors/typeerror.html">
+型エラー（cannot convert type）
+</a>
+<span class="tag">型</span>
+</li>
+
+<li>
+<a href="errors/new_miss.html">
+new の使い方ミス
+</a>
+<span class="tag">class</span>
+</li>
+</ul>
+</section>
+
+<section>
+<h2>Unity特有エラー</h2>
+
+<ul>
+<li>
+<a href="errors/monobehaviour_new.html">
+MonoBehaviour を new した
+</a>
+<span class="tag">Unity</span>
+</li>
+
+<li>
+<a href="errors/component_missing.html">
+Component が存在しない
+</a>
+<span class="tag">GetComponent</span>
+</li>
+</ul>
+</section>
+
+<section>
+<h2>条件・判定系エラー</h2>
+
+<ul>
+<li>
+<a href="errors/if_bool.html">
+if の条件が bool じゃない
+</a>
+<span class="tag">if</span>
+</li>
+
+<li>
+<a href="errors/equals_miss.html">
+= と == を間違えた
+</a>
+<span class="tag">演算子</span>
+</li>
+</ul>
+</section>
+
+<section>
+<h2>コレクション系（List / Dictionary）</h2>
+
+<ul>
+<li>
+<a href="errors/keynotfound.html">
+KeyNotFoundException
+</a>
+<span class="tag">Dictionary</span>
+</li>
+
+<li>
+<a href="errors/list_null.html">
+List が null のまま
+</a>
+<span class="tag">List</span>
+</li>
+</ul>
+</section>
+
+<section>
+<h2>読み物：エラーは敵ではない</h2>
+
+<div class="note">
+<p>
+エラーは<br>
+<strong>「コンピュータからの説明書」</strong>。
+</p>
+
+<ul>
+<li>怒られているわけではない</li>
+<li>失敗ではない</li>
+<li>読めば必ず原因がある</li>
+</ul>
+
+<p>
+この辞典は  
+<strong>その翻訳機</strong>。
+</p>
+</div>
+</section>
+
+</main>
+
+</body>
+</html>

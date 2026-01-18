@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>IndexOutOfRangeException | Unity＋C#エラー完全辞典</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.9;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#1e3a8a);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:30px; }
+header p{ color:#bfdbfe; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:64px; }
+
+h2{
+  border-left:6px solid #3b82f6;
+  padding-left:14px;
+  margin-bottom:12px;
+}
+
+.box{
+  background:white;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.06);
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:12px;
+  overflow-x:auto;
+}
+
+.bad{ color:#ef4444; font-weight:bold; }
+.good{ color:#22c55e; font-weight:bold; }
+
+.note{
+  background:#eff6ff;
+  border-left:6px solid #3b82f6;
+  padding:18px;
+  border-radius:14px;
+}
+
+.arrow{
+  font-size:20px;
+  margin:12px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>IndexOutOfRangeException</h1>
+<p>
+<strong>「範囲外アクセス」エラー。</strong><br>
+List / 配列を扱うなら絶対に避けて通れない。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>このエラーを一言で言うと</h2>
+
+<div class="box">
+<p>
+<strong>「存在しない番号を指定した」</strong>
+</p>
+
+<p>
+Scratchで言うと：
+</p>
+
+<pre>
+長さ3のリストの
+4番目を取ろうとした
+</pre>
+</div>
+</section>
+
+<section>
+<h2>Listの番号の正体（超重要）</h2>
+
+<div class="box">
+<pre>
+stations = ["A","B","C"]
+
+番号:   0   1   2
+</pre>
+
+<p>
+List は <strong>0 から始まる</strong>
+</p>
+
+<p class="bad">
+3 番目は存在しない
+</p>
+</div>
+</section>
+
+<section>
+<h2>典型的なダメな例①</h2>
+
+<div class="box">
+<pre>
+List&lt;string&gt; stations = new List&lt;string&gt;{"A","B","C"};
+
+Debug.Log(stations[3]);   // ❌
+</pre>
+
+<p class="bad">
+有効なのは 0〜2
+</p>
+</div>
+</section>
+
+<section>
+<h2>Scratch経験者が特にやりがち</h2>
+
+<div class="box">
+<p>
+Scratch：
+</p>
+<pre>
+1番目 → A
+</pre>
+
+<p>
+C#：
+</p>
+<pre>
+stations[0] → "A"
+</pre>
+
+<p class="bad">
+stations[1] が最初だと思うと事故る
+</p>
+</div>
+</section>
+
+<section>
+<h2>for文での事故パターン</h2>
+
+<div class="box">
+<pre>
+for (int i = 0; i &lt;= stations.Count; i++)
+{
+    Debug.Log(stations[i]);   // ❌
+}
+</pre>
+
+<p class="bad">
+i == Count のとき範囲外
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+for (int i = 0; i &lt; stations.Count; i++)
+{
+    Debug.Log(stations[i]);   // ⭕
+}
+</pre>
+</div>
+</section>
+
+<section>
+<h2>Count の意味を誤解している例</h2>
+
+<div class="box">
+<pre>
+stations.Count = 3
+</pre>
+
+<p>
+存在する index：
+</p>
+
+<pre>
+0, 1, 2
+</pre>
+
+<p class="bad">
+Count は「最後の番号」ではない
+</p>
+</div>
+</section>
+
+<section>
+<h2>自動改札ゲームでの実例</h2>
+
+<div class="box">
+<pre>
+string next = route[i + 1];   // ❌
+</pre>
+
+<p>
+最後の駅で i+1 が存在しない
+</p>
+
+<div class="arrow">↓ 安全策</div>
+
+<pre>
+if (i + 1 &lt; route.Count)
+{
+    string next = route[i + 1];
+}
+</pre>
+</div>
+</section>
+
+<section>
+<h2>Contains と IndexOf の正しい使い分け</h2>
+
+<div class="box">
+<pre>
+int idx = stations.IndexOf("Z");   // -1
+stations[idx];                     // ❌
+</pre>
+
+<p class="bad">
+-1 は「存在しない」
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+if (idx != -1)
+{
+    Debug.Log(stations[idx]);
+}
+</pre>
+</div>
+</section>
+
+<section>
+<h2>防止の黄金ルール</h2>
+
+<div class="note">
+<ul>
+<li>index は必ず <strong>0〜Count-1</strong></li>
+<li>for は <strong>&lt;</strong> を使う</li>
+<li>IndexOf の結果は必ず確認</li>
+<li>「最後の次」を疑う</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>クイズ</h2>
+
+<div class="box">
+<p><strong>Q1</strong></p>
+<pre>
+List&lt;int&gt; a = new List&lt;int&gt;{1,2,3};
+Debug.Log(a[a.Count]);
+</pre>
+<p>なぜエラーになる？</p>
+
+<hr>
+
+<p><strong>Q2</strong></p>
+<pre>
+for (int i = 1; i &lt; list.Count; i++)
+</pre>
+<p>Scratch感覚だと何がズレる？</p>
+</div>
+</section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>NullReferenceException | Unity＋C#エラー完全辞典</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.9;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#7c2d12);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:30px; }
+header p{ color:#fed7aa; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:64px; }
+
+h2{
+  border-left:6px solid #f97316;
+  padding-left:14px;
+  margin-bottom:12px;
+}
+
+.box{
+  background:white;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.06);
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:12px;
+  overflow-x:auto;
+}
+
+.bad{ color:#ef4444; font-weight:bold; }
+.good{ color:#22c55e; font-weight:bold; }
+
+.note{
+  background:#fff7ed;
+  border-left:6px solid #f97316;
+  padding:18px;
+  border-radius:14px;
+}
+
+.arrow{
+  font-size:20px;
+  margin:12px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NullReferenceException</h1>
+<p>
+<strong>Unity / C# で一番多いエラー。</strong><br>
+「存在しないものを使おうとした」時に必ず出る。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>このエラーを一言で言うと</h2>
+
+<div class="box">
+<p>
+<strong>「中身が存在しない箱を使った」</strong>
+</p>
+
+<p>
+Scratchで言うと：</p>
+
+<pre>
+空のリストの中身を使おうとした
+</pre>
+</div>
+</section>
+
+<section>
+<h2>null とは何か（最重要）</h2>
+
+<div class="box">
+<p>
+null = <strong>「何も指していない状態」</strong>
+</p>
+
+<pre>
+箱はある
+でも
+中身がない
+</pre>
+
+<p>
+空文字 <code>""</code> や <code>0</code> とは<strong>別物</strong>。
+</p>
+</div>
+</section>
+
+<section>
+<h2>図で理解する</h2>
+
+<div class="box">
+<pre>
+【正常】
+箱 ───▶ データ
+
+【null】
+箱 ───▶ 何もない（指してない）
+</pre>
+</div>
+</section>
+
+<section>
+<h2>典型的なダメな例①（new し忘れ）</h2>
+
+<div class="box">
+<pre>
+List&lt;string&gt; stations;
+stations.Add("A");   // ❌
+</pre>
+
+<p class="bad">
+理由：stations は作られていない（null）
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+List&lt;string&gt; stations = new List&lt;string&gt;();
+stations.Add("A");   // ⭕
+</pre>
+</div>
+</section>
+
+<section>
+<h2>典型的なダメな例②（Dictionary 未登録）</h2>
+
+<div class="box">
+<pre>
+Dictionary&lt;string, List&lt;string&gt;&gt; routes = new Dictionary&lt;string, List&lt;string&gt;&gt;();
+
+routes["A"].Add("B");   // ❌
+</pre>
+
+<p class="bad">
+"A" に対応する List が存在しない
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+routes["A"] = new List&lt;string&gt;();
+routes["A"].Add("B");   // ⭕
+</pre>
+</div>
+</section>
+
+<section>
+<h2>Unity特有パターン（Inspector未設定）</h2>
+
+<div class="box">
+<pre>
+public GameObject gate;
+
+void Start()
+{
+    gate.SetActive(true);  // ❌
+}
+</pre>
+
+<p class="bad">
+Inspectorで gate が設定されていない
+</p>
+
+<div class="arrow">↓ 対策</div>
+
+<pre>
+void Start()
+{
+    if (gate != null)
+    {
+        gate.SetActive(true);
+    }
+}
+</pre>
+</div>
+</section>
+
+<section>
+<h2>自動改札ゲームでの実例</h2>
+
+<div class="box">
+<pre>
+if (routes[from].Contains(to))   // ❌
+</pre>
+
+<p>
+起きうる原因：
+</p>
+
+<ul>
+<li>routes が null</li>
+<li>from が未登録</li>
+<li>List が作られていない</li>
+</ul>
+
+<div class="arrow">↓ 安全な書き方</div>
+
+<pre>
+if (routes.ContainsKey(from) &&
+    routes[from] != null &&
+    routes[from].Contains(to))
+{
+    // 通過OK
+}
+</pre>
+</div>
+</section>
+
+<section>
+<h2>対処の黄金ルール</h2>
+
+<div class="note">
+<ul>
+<li>class / List / Dictionary は <strong>必ず new</strong></li>
+<li>Dictionary は <strong>Key があるか確認</strong></li>
+<li>Unity は <strong>Inspector を疑う</strong></li>
+<li>if (xxx != null) を恐れない</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>クイズ（重要）</h2>
+
+<div class="box">
+<p><strong>Q1</strong></p>
+<pre>
+List&lt;int&gt; nums = null;
+nums.Add(1);
+</pre>
+<p>何が原因？</p>
+
+<hr>
+
+<p><strong>Q2</strong></p>
+<pre>
+routes["A"].Contains("B");
+</pre>
+<p>NullReference が起きる可能性をすべて挙げよ</p>
+</div>
+</section>
+
+</main>
+
+</body>
+</html>

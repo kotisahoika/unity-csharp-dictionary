@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第4章：List完全辞書｜Unity＋C#辞書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --accent:#6366f1;
+  --accent-soft:#eef2ff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --code-bg:#0b1020;
+  --code-text:#e5e7eb;
+  --kw:#818cf8;
+  --type:#34d399;
+  --str:#fca5a5;
+  --num:#fde68a;
+  --comment:#9ca3af;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.9;
+}
+
+header{
+  background:#020617;
+  color:white;
+  padding:28px;
+}
+
+header h1{margin:0;font-size:26px;}
+header p{margin-top:6px;color:#c7d2fe;}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:28px;
+}
+
+section{
+  background:var(--card);
+  border-radius:18px;
+  padding:28px;
+  margin-bottom:36px;
+  box-shadow:0 10px 28px rgba(0,0,0,.06);
+}
+
+h2{
+  margin-top:0;
+  border-left:6px solid var(--accent);
+  padding-left:14px;
+}
+
+h3{
+  margin-top:28px;
+}
+
+pre{
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:18px;
+  border-radius:14px;
+  overflow:auto;
+}
+
+.code .kw{color:var(--kw)}
+.code .type{color:var(--type)}
+.code .str{color:var(--str)}
+.code .num{color:var(--num)}
+.code .com{color:var(--comment)}
+
+.note{
+  background:var(--accent-soft);
+  padding:16px;
+  border-left:6px solid var(--accent);
+  border-radius:12px;
+  margin-top:18px;
+}
+
+.warn{
+  background:#fee2e2;
+  padding:16px;
+  border-left:6px solid #ef4444;
+  border-radius:12px;
+  margin-top:18px;
+}
+
+.quiz{
+  background:#f0fdf4;
+  border-left:6px solid #22c55e;
+  padding:18px;
+  border-radius:12px;
+  margin-top:24px;
+}
+
+.back{
+  margin-top:40px;
+  text-align:right;
+}
+
+a{color:var(--accent);text-decoration:none;font-weight:600;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>第4章：List（リスト）完全辞書</h1>
+<p>Scratchの「リスト」をC#で完全再現する</p>
+</header>
+
+<main>
+
+<section>
+<h2>① List（リスト）って何者？</h2>
+
+<p><strong>Scratchでいうと：</strong></p>
+<pre>
+駅リスト = [A, B, C]
+</pre>
+
+<p><strong>C# / Unityでの正体：</strong></p>
+
+<pre class="code">
+<span class="type">List</span>&lt;<span class="type">string</span>&gt; stations;
+</pre>
+
+<ul>
+<li><strong>List</strong>：リスト型</li>
+<li><strong>&lt;string&gt;</strong>：中身は文字列</li>
+<li><strong>stations</strong>：名前</li>
+</ul>
+
+<div class="note">
+👉 「文字列をたくさん入れられる箱」
+</div>
+</section>
+
+<section>
+<h2>② Listを作る（初期化）</h2>
+
+<pre class="code">
+<span class="type">List</span>&lt;<span class="type">string</span>&gt; stations = <span class="kw">new</span> <span class="type">List</span>&lt;<span class="type">string</span>&gt;();
+</pre>
+
+<p><strong>1行ずつ意味：</strong></p>
+<ul>
+<li>List&lt;string&gt; → 型の宣言</li>
+<li>stations → 変数名</li>
+<li>= → 代入</li>
+<li>new → 新しいリストを作る</li>
+</ul>
+
+<table>
+<tr><th>Scratch</th><th>C#</th></tr>
+<tr><td>リストを作る</td><td>new List&lt;string&gt;()</td></tr>
+</table>
+</section>
+
+<section>
+<h2>③ 値を入れる（Add）</h2>
+
+<pre class="code">
+stations.Add(<span class="str">"A"</span>);
+stations.Add(<span class="str">"B"</span>);
+stations.Add(<span class="str">"C"</span>);
+</pre>
+
+<p><strong>意味：</strong></p>
+<ul>
+<li>Add → 末尾に追加</li>
+<li>順番は追加順</li>
+</ul>
+
+<div class="quiz">
+<strong>✏ 演習①</strong><br>
+駅リストに D を追加する正しいC#は？
+<ul>
+<li>A) stations = "D";</li>
+<li>B) stations.Add("D");</li>
+<li>C) new stations("D");</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>④ 中身を取り出す（インデックス）</h2>
+
+<pre class="code">
+stations[<span class="num">0</span>]; <span class="com">// "A"</span>
+stations[<span class="num">1</span>]; <span class="com">// "B"</span>
+</pre>
+
+<div class="warn">
+⚠ C#は <strong>0から始まる</strong>
+</div>
+
+<table>
+<tr><th>Scratch</th><th>C#</th></tr>
+<tr><td>1番目</td><td>[0]</td></tr>
+<tr><td>2番目</td><td>[1]</td></tr>
+</table>
+
+<div class="quiz">
+<strong>✏ 演習②</strong><br>
+stations = ["A","B","C"] のとき<br>
+stations[2] は？
+</div>
+</section>
+
+<section>
+<h2>⑤ 要素数を調べる（Count）</h2>
+
+<pre class="code">
+stations.Count
+</pre>
+
+<p>
+→ 中身の個数
+</p>
+
+<div class="quiz">
+<strong>✏ 演習③</strong><br>
+["A","B","C"] の Count は？
+</div>
+</section>
+
+<section>
+<h2>⑥ for文で全部見る（超重要）</h2>
+
+<pre class="code">
+<span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; stations.Count; i++)
+{
+    Debug.Log(stations[i]);
+}
+</pre>
+
+<p><strong>意味を完全分解：</strong></p>
+<ul>
+<li>i = 0 → 最初</li>
+<li>i &lt; Count → 最後まで</li>
+<li>i++ → 次へ</li>
+</ul>
+
+<p><strong>Scratch対応：</strong></p>
+<pre>
+i = 1 から リストの長さ まで
+  駅リストの i 番目
+</pre>
+</section>
+
+<section>
+<h2>⑦ foreach（C#専用）</h2>
+
+<pre class="code">
+<span class="kw">foreach</span> (<span class="type">string</span> s <span class="kw">in</span> stations)
+{
+    Debug.Log(s);
+}
+</pre>
+
+<div class="note">
+👉 「最初から最後まで全部なめる」専用構文  
+👉 インデックス不要  
+</div>
+
+<div class="quiz">
+<strong>✏ 演習④</strong><br>
+stationsの中身を全部表示するのは？
+<ul>
+<li>A) Debug.Log(stations);</li>
+<li>B) foreach (...) Debug.Log(s);</li>
+<li>C) Debug.Log(stations[0]);</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>⑧ ゲームでの実戦使用例</h2>
+
+<pre class="code">
+<span class="type">Dictionary</span>&lt;<span class="type">string</span>, <span class="type">List</span>&lt;<span class="type">string</span>&gt;&gt; routes;
+</pre>
+
+<p>
+意味：
+</p>
+<ul>
+<li>駅名 → 行ける駅のリスト</li>
+<li>分岐路線を作れる</li>
+</ul>
+
+<pre>
+"B" → ["C","D"]
+</pre>
+</section>
+
+<section>
+<h2>✅ ここだけ覚えろまとめ</h2>
+
+<ul>
+<li>List&lt;T&gt; = Scratchのリスト</li>
+<li>Add = 追加</li>
+<li>[番号] = 取り出し（0スタート）</li>
+<li>Count = 長さ</li>
+<li>foreach = 全部見る</li>
+</ul>
+</section>
+
+<div class="back">
+<a href="../index.html">← 目次に戻る</a>
+</div>
+
+</main>
+</body>
+</html>

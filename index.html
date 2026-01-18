@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Unity＋C#講座【究極辞書・完全網羅版】</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --accent:#6366f1;
+  --accent-soft:#eef2ff;
+  --text:#0f172a;
+  --muted:#64748b;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#1e1b4b);
+  color:white;
+  padding:48px 24px;
+}
+
+header h1{
+  margin:0;
+  font-size:30px;
+}
+
+header p{
+  margin-top:10px;
+  color:#c7d2fe;
+  max-width:900px;
+}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+.search-box{
+  background:var(--card);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  margin-bottom:36px;
+}
+
+.search-box input{
+  width:100%;
+  font-size:18px;
+  padding:14px 16px;
+  border-radius:12px;
+  border:2px solid var(--accent-soft);
+  outline:none;
+}
+
+.search-box input:focus{
+  border-color:var(--accent);
+}
+
+section{
+  margin-bottom:48px;
+}
+
+h2{
+  border-left:6px solid var(--accent);
+  padding-left:14px;
+}
+
+.chapter-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 36px rgba(0,0,0,.12);
+}
+
+.card a{
+  text-decoration:none;
+  color:var(--text);
+}
+
+.card h3{
+  margin-top:0;
+}
+
+.card p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+footer{
+  text-align:center;
+  padding:28px;
+  color:var(--muted);
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Unity＋C#講座【究極辞書・完全網羅版】</h1>
+<p>
+Scratch経験者が <strong>C# / Unity を一から理解するための完全辞書</strong><br>
+読み物ではなく「調べれば必ず答えが書いてある設計書」
+</p>
+</header>
+
+<main>
+
+<div class="search-box">
+<input type="text" placeholder="🔍 型 / List / if / エラー名 などで検索（準備中）">
+<p style="color:#64748b;margin-top:8px;">
+※ 今後 search.js を接続して全文検索対応予定
+</p>
+</div>
+
+<section>
+<h2>📘 基礎思想</h2>
+<div class="chapter-grid">
+  <div class="card">
+    <a href="chapters/01_philosophy.html">
+      <h3>第1章：C#という言語の思想</h3>
+      <p>Scratchとの決定的違い／型とは何か</p>
+    </a>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>📦 データと構造</h2>
+<div class="chapter-grid">
+  <div class="card">
+    <a href="chapters/02_datatypes.html">
+      <h3>第2章：データ型 完全辞書</h3>
+      <p>int / float / string / bool / null を1行ずつ解剖</p>
+    </a>
+  </div>
+
+  <div class="card">
+    <a href="chapters/03_value_reference.html">
+      <h3>第3章：値型と参照型</h3>
+      <p>「コピー」と「同じ実体」の違いを図解レベルで</p>
+    </a>
+  </div>
+
+  <div class="card">
+    <a href="chapters/04_list.html">
+      <h3>第4章：List 完全辞書</h3>
+      <p>Scratchのリストを完全再現</p>
+    </a>
+  </div>
+
+  <div class="card">
+    <a href="chapters/05_dictionary.html">
+      <h3>第5章：Dictionary 完全辞書</h3>
+      <p>駅 → 行き先／分岐路線の正体</p>
+    </a>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>⚙ 制御とロジック</h2>
+<div class="chapter-grid">
+  <div class="card">
+    <a href="chapters/06_method.html">
+      <h3>第6章：メソッド完全分解</h3>
+      <p>引数／戻り値／bool関数／return</p>
+    </a>
+  </div>
+
+  <div class="card">
+    <a href="chapters/07_if.html">
+      <h3>第7章：if文の真偽評価</h3>
+      <p>条件式がどう評価されるかを内部視点で</p>
+    </a>
+  </div>
+
+  <div class="card">
+    <a href="chapters/08_loop.html">
+      <h3>第8章：繰り返し構文</h3>
+      <p>for / foreach / while / break / continue</p>
+    </a>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>🏗 クラスとUnity</h2>
+<div class="chapter-grid">
+  <div class="card">
+    <a href="chapters/09_class.html">
+      <h3>第9章：classとMonoBehaviour</h3>
+      <p>データクラスとUnityクラスの役割分離</p>
+    </a>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>💥 エラー辞典（1エラー1ページ）</h2>
+<div class="chapter-grid">
+  <div class="card">
+    <a href="chapters/10_error_index.html">
+      <h3>エラー総目次</h3>
+      <p>症状から逆引き</p>
+    </a>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>🎮 実戦：自動改札ゲーム</h2>
+<div class="chapter-grid">
+  <div class="card">
+    <a href="game/ticket_gate_full.html">
+      <h3>実コード全文＋1行注釈</h3>
+      <p>現在の実装段階まで完全解説</p>
+    </a>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+Unity＋C#講座【究極辞書・完全網羅版】<br>
+この辞書は今後も無限に追記される前提です
+</footer>
+
+</body>
+</html>

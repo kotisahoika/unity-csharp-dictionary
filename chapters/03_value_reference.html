@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第3章：値型と参照型 完全辞書｜Unity＋C#究極辞書</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --accent:#6366f1;
+  --accent-soft:#eef2ff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --code-bg:#0b1020;
+  --code-text:#e5e7eb;
+  --kw:#818cf8;
+  --type:#34d399;
+  --str:#fca5a5;
+  --num:#fde68a;
+  --comment:#9ca3af;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.9;
+}
+
+header{
+  background:#020617;
+  color:white;
+  padding:28px;
+}
+
+header h1{margin:0;font-size:26px;}
+header p{margin-top:6px;color:#c7d2fe;}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:28px;
+}
+
+section{
+  background:var(--card);
+  border-radius:18px;
+  padding:28px;
+  margin-bottom:36px;
+  box-shadow:0 10px 28px rgba(0,0,0,.06);
+}
+
+h2{
+  margin-top:0;
+  border-left:6px solid var(--accent);
+  padding-left:14px;
+}
+
+h3{
+  margin-top:28px;
+}
+
+pre{
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:18px;
+  border-radius:14px;
+  overflow:auto;
+}
+
+.code .kw{color:var(--kw)}
+.code .type{color:var(--type)}
+.code .str{color:var(--str)}
+.code .num{color:var(--num)}
+.code .com{color:var(--comment)}
+
+.note{
+  background:var(--accent-soft);
+  padding:16px;
+  border-left:6px solid var(--accent);
+  border-radius:12px;
+  margin-top:18px;
+}
+
+.warn{
+  background:#fee2e2;
+  padding:16px;
+  border-left:6px solid #ef4444;
+  border-radius:12px;
+  margin-top:18px;
+}
+
+.quiz{
+  background:#f0fdf4;
+  border-left:6px solid #22c55e;
+  padding:18px;
+  border-radius:12px;
+  margin-top:24px;
+}
+
+.back{
+  margin-top:40px;
+  text-align:right;
+}
+
+a{color:var(--accent);text-decoration:none;font-weight:600;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>第3章：値型と参照型 完全辞書</h1>
+  <p>「代入したら何が起きるのか」を完全に理解する</p>
+</header>
+
+<main>
+
+<section>
+<h2>3-1. 最大の誤解</h2>
+
+<p>
+C#で一番多い勘違いはこれ：
+</p>
+
+<div class="warn">
+<strong>＝ はコピーではない</strong>
+</div>
+
+<p>
+Scratchでは「代入＝コピー」だったが、  
+C#では <strong>型によって挙動が違う</strong>。
+</p>
+</section>
+
+<section>
+<h2>3-2. 値型（Value Type）とは</h2>
+
+<p>
+<strong>値そのもの</strong>を持つ型。
+</p>
+
+<pre class="code">
+<span class="type">int</span> a = <span class="num">10</span>;
+<span class="type">int</span> b = a;
+b = <span class="num">20</span>;
+</pre>
+
+<p>
+このとき：
+</p>
+
+<ul>
+  <li>a は 10</li>
+  <li>b は 20</li>
+</ul>
+
+<div class="note">
+値型は「中身を丸ごとコピー」する
+</div>
+
+<h3>値型の代表例</h3>
+<ul>
+  <li>int</li>
+  <li>float</li>
+  <li>double</li>
+  <li>bool</li>
+  <li>struct</li>
+</ul>
+</section>
+
+<section>
+<h2>3-3. 参照型（Reference Type）とは</h2>
+
+<p>
+<strong>データの場所（住所）</strong>を持つ型。
+</p>
+
+<pre class="code">
+<span class="type">class</span> Data {
+    <span class="type">public int</span> value;
+}
+
+Data a = <span class="kw">new</span> Data();
+a.value = <span class="num">10</span>;
+
+Data b = a;
+b.value = <span class="num">20</span>;
+</pre>
+
+<p>
+結果：
+</p>
+
+<ul>
+  <li>a.value → 20</li>
+  <li>b.value → 20</li>
+</ul>
+
+<div class="warn">
+参照型は「同じ物を指している」
+</div>
+
+<h3>参照型の代表例</h3>
+<ul>
+  <li>class</li>
+  <li>string</li>
+  <li>List</li>
+  <li>Dictionary</li>
+  <li>Array</li>
+</ul>
+</section>
+
+<section>
+<h2>3-4. 図で理解する</h2>
+
+<h3>値型</h3>
+<pre>
+a ──▶ [ 10 ]
+b ──▶ [ 10 ] （別物）
+</pre>
+
+<h3>参照型</h3>
+<pre>
+a ─┐
+   ├──▶ [ value = 10 ]
+b ─┘
+</pre>
+</section>
+
+<section>
+<h2>3-5. List が勝手に変わる理由</h2>
+
+<pre class="code">
+List&lt;<span class="type">int</span>&gt; a = <span class="kw">new</span> List&lt;<span class="type">int</span>&gt;();
+a.Add(<span class="num">1</span>);
+
+List&lt;<span class="type">int</span>&gt; b = a;
+b.Add(<span class="num">2</span>);
+</pre>
+
+<p>
+結果：
+</p>
+
+<pre>
+a → [1, 2]
+b → [1, 2]
+</pre>
+
+<div class="warn">
+List は参照型。コピーされていない
+</div>
+</section>
+
+<section>
+<h2>3-6. 「コピーしたい」場合の正解</h2>
+
+<pre class="code">
+List&lt;<span class="type">int</span>&gt; b = <span class="kw">new</span> List&lt;<span class="type">int</span>&gt;(a);
+</pre>
+
+<p>
+これで：
+</p>
+
+<ul>
+  <li>a と b は別の List</li>
+</ul>
+</section>
+
+<section>
+<h2>3-7. string は特別</h2>
+
+<p>
+string は参照型だが：
+</p>
+
+<div class="note">
+<strong>変更不可（immutable）</strong>
+</div>
+
+<pre class="code">
+<span class="type">string</span> a = <span class="str">"ABC"</span>;
+<span class="type">string</span> b = a;
+b = <span class="str">"DEF"</span>;
+</pre>
+
+<ul>
+  <li>a → "ABC"</li>
+  <li>b → "DEF"</li>
+</ul>
+
+<p>
+中身を書き換えているのではなく、  
+<strong>新しい文字列を作っている</strong>
+</p>
+</section>
+
+<section>
+<h2>3-8. null と参照型</h2>
+
+<pre class="code">
+Data d = <span class="kw">null</span>;
+d.value = <span class="num">10</span>; <span class="com">// ❌</span>
+</pre>
+
+<div class="warn">
+参照先が存在しないのに使おうとしている
+</div>
+
+<p>
+必ず new する：
+</p>
+
+<pre class="code">
+Data d = <span class="kw">new</span> Data();
+</pre>
+</section>
+
+<section>
+<h2>✏ 事故防止チェック</h2>
+
+<ul>
+  <li>＝ はコピーか？参照か？</li>
+  <li>class / List / Dictionary は共有される</li>
+  <li>new がない＝同じ物</li>
+</ul>
+</section>
+
+<div class="back">
+  <a href="../index.html">← 目次に戻る</a>
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第9章：クラス完全辞書 | Unity＋C#究極辞書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.85;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#14532d);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:28px; }
+header p{ color:#bbf7d0; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:64px; }
+
+h2{
+  border-left:6px solid #22c55e;
+  padding-left:14px;
+}
+
+.note{
+  background:#ecfdf5;
+  border-left:6px solid #22c55e;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.warn{
+  background:#fff7ed;
+  border-left:6px solid #f97316;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:14px;
+  overflow-x:auto;
+}
+
+code{ font-family:Consolas,monospace; }
+
+.keyword{ color:#86efac; }
+.type{ color:#f9a8d4; }
+.func{ color:#93c5fd; }
+.value{ color:#fde68a; }
+.comment{ color:#64748b; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>第9章：クラス / MonoBehaviour 完全辞書</h1>
+<p>
+<strong>「classって何？」から  
+「Unityでなぜ2種類あるのか」まで</strong>  
+Scratch経験者向けに完全分解。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>9-1. クラスとは何か？</h2>
+
+<p>
+<strong>クラス = 設計図</strong><br>
+データ（変数）と動き（メソッド）をひとまとめにしたもの。
+</p>
+
+<div class="note">
+Scratchで言うと  
+「スプライトの中にある変数＋スクリプト全部」
+</div>
+</section>
+
+<section>
+<h2>9-2. クラスの最小構成</h2>
+
+<pre><code><span class="keyword">public class</span> Ticket
+{
+    <span class="type">string</span> from;
+    <span class="type">string</span> to;
+}
+</code></pre>
+
+<ul>
+<li><code>class Ticket</code>：Ticketという設計図</li>
+<li>中に変数やメソッドを書く</li>
+</ul>
+</section>
+
+<section>
+<h2>9-3. インスタンス（new の正体）</h2>
+
+<pre><code>Ticket t = <span class="keyword">new</span> Ticket();
+</code></pre>
+
+<p>これは何をしている？</p>
+
+<ul>
+<li>Ticketという設計図を</li>
+<li>実体として1個作る</li>
+<li>tという名前で持つ</li>
+</ul>
+
+<div class="note">
+👉 class = 型  
+👉 new = 実体化
+</div>
+</section>
+
+<section>
+<h2>9-4. class と 変数の関係</h2>
+
+<pre><code>Ticket a = <span class="keyword">new</span> Ticket();
+Ticket b = a;
+</code></pre>
+
+<p>これはどうなる？</p>
+
+<ul>
+<li>a と b は<strong>同じ実体</strong>を指す</li>
+<li>コピーではない</li>
+</ul>
+
+<div class="warn">
+class は参照型  
+= 住所を共有する
+</div>
+</section>
+
+<section>
+<h2>9-5. 通常クラス vs MonoBehaviour</h2>
+
+<table>
+<tr><th>通常class</th><th>MonoBehaviour</th></tr>
+<tr><td>new できる</td><td>new できない</td></tr>
+<tr><td>Unity非依存</td><td>Unity専用</td></tr>
+<tr><td>データ向き</td><td>制御向き</td></tr>
+</table>
+
+<div class="note">
+👉 役割分離が超重要
+</div>
+</section>
+
+<section>
+<h2>9-6. MonoBehaviour の正体</h2>
+
+<pre><code><span class="keyword">public class</span> GameManager : MonoBehaviour
+{
+    <span class="func">void</span> Start()
+    {
+        Debug.Log(<span class="value">"開始"</span>);
+    }
+}
+</code></pre>
+
+<ul>
+<li>GameObject にくっつく</li>
+<li>Unityが勝手に生成する</li>
+<li>Start / Update が使える</li>
+</ul>
+
+<div class="warn">
+MonoBehaviour は new 禁止
+</div>
+</section>
+
+<section>
+<h2>9-7. なぜ new できないのか</h2>
+
+<p>
+Unityは内部で<br>
+「GameObject + Component」構造を管理している
+</p>
+
+<div class="note">
+👉 勝手に作ると  
+Unityの管理外になって壊れる
+</div>
+</section>
+
+<section>
+<h2>9-8. 正しい責務分離（最重要）</h2>
+
+<ul>
+<li><strong>通常class</strong>：データ・判定・計算</li>
+<li><strong>MonoBehaviour</strong>：入力・表示・進行</li>
+</ul>
+
+<pre><code><span class="comment">// データ</span>
+<span class="keyword">public class</span> TicketData
+{
+    <span class="keyword">public</span> <span class="type">string</span> from;
+    <span class="keyword">public</span> <span class="type">string</span> to;
+}
+
+<span class="comment">// 管理</span>
+<span class="keyword">public class</span> GameManager : MonoBehaviour
+{
+    TicketData ticket;
+}
+</code></pre>
+</section>
+
+<section>
+<h2>9-9. 自動改札ゲームでの実例</h2>
+
+<pre><code><span class="comment">// Data</span>
+<span class="keyword">public class</span> RouteData
+{
+    <span class="keyword">public</span> Dictionary&lt;<span class="type">string</span>, List&lt;<span class="type">string</span>&gt;&gt; routes;
+}
+
+<span class="comment">// Manager</span>
+<span class="keyword">public class</span> GameManager : MonoBehaviour
+{
+    RouteData routeData;
+}
+</code></pre>
+
+<div class="note">
+👉 MonoBehaviour に全部書くのは NG
+</div>
+</section>
+
+<section>
+<h2>9-10. よくある誤解</h2>
+
+<ul>
+<li>❌ class = 変数</li>
+<li>❌ MonoBehaviour = 何でも屋</li>
+<li>❌ new MonoBehaviour()</li>
+</ul>
+</section>
+
+<section>
+<h2>✏ クイズ</h2>
+
+<p><strong>Q1.</strong> new できるのはどっち？</p>
+<ul>
+<li>A) 通常class</li>
+<li>B) MonoBehaviour</li>
+</ul>
+
+<p><strong>Q2.</strong> データ保存向きなのは？</p>
+
+<div class="note">
+答え：Q1 → A / Q2 → 通常class
+</div>
+</section>
+
+<section>
+<h2>まとめ</h2>
+
+<ul>
+<li>class = 設計図</li>
+<li>new = 実体化</li>
+<li>MonoBehaviour = Unity管理</li>
+<li>責務分離が設計力</li>
+</ul>
+</section>
+
+</main>
+
+</body>
+</html>

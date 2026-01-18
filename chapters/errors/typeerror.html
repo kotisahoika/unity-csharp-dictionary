@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>型エラー（TypeMismatch） | Unity＋C#エラー完全辞典</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.9;
+}
+
+header{
+  background:linear-gradient(135deg,#020617,#14532d);
+  color:white;
+  padding:40px 24px;
+}
+
+header h1{ margin:0; font-size:30px; }
+header p{ color:#bbf7d0; max-width:900px; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:32px 24px 80px;
+}
+
+section{ margin-bottom:64px; }
+
+h2{
+  border-left:6px solid #22c55e;
+  padding-left:14px;
+  margin-bottom:12px;
+}
+
+.box{
+  background:white;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.06);
+}
+
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:12px;
+  overflow-x:auto;
+}
+
+.bad{ color:#ef4444; font-weight:bold; }
+.good{ color:#22c55e; font-weight:bold; }
+
+.note{
+  background:#ecfdf5;
+  border-left:6px solid #22c55e;
+  padding:18px;
+  border-radius:14px;
+}
+
+.arrow{
+  font-size:20px;
+  margin:12px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>型エラー（TypeMismatch）</h1>
+<p>
+<strong>「箱の種類と中身が合っていない」</strong><br>
+C#が Scratch と決定的に違う最大ポイント。
+</p>
+</header>
+
+<main>
+
+<section>
+<h2>このエラーを一言で言うと</h2>
+
+<div class="box">
+<p>
+<strong>「その箱には、それ入れちゃダメ」</strong>
+</p>
+
+<p>
+Scratchでは：
+</p>
+
+<pre>
+数字の箱に文字を入れても
+実行時まで怒られない
+</pre>
+
+<p>
+C#では：
+</p>
+
+<pre>
+実行前に即アウト
+</pre>
+</div>
+</section>
+
+<section>
+<h2>最も基本的な型エラー</h2>
+
+<div class="box">
+<pre>
+int x = "5";   // ❌
+</pre>
+
+<p class="bad">
+int は整数専用、"5" は文字列
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+int x = 5;         // ⭕
+string x = "5";    // ⭕
+</pre>
+</div>
+</section>
+
+<section>
+<h2>見た目が同じでも型は違う</h2>
+
+<div class="box">
+<pre>
+5     ← int
+"5"   ← string
+</pre>
+
+<p>
+<strong>見た目ではなく「型」で判断</strong>
+</p>
+</div>
+</section>
+
+<section>
+<h2>計算でよくある罠</h2>
+
+<div class="box">
+<pre>
+string a = "3";
+string b = "4";
+int c = a + b;    // ❌
+</pre>
+
+<p class="bad">
+"a" + "b" は文字連結
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+int c = int.Parse(a) + int.Parse(b);
+</pre>
+</div>
+</section>
+
+<section>
+<h2>bool と他の型は混ざらない</h2>
+
+<div class="box">
+<pre>
+if ("true")   // ❌
+</pre>
+
+<p class="bad">
+条件式は必ず bool
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+bool ok = true;
+if (ok) { }
+</pre>
+</div>
+</section>
+
+<section>
+<h2>List の型ミス</h2>
+
+<div class="box">
+<pre>
+List&lt;int&gt; nums = new List&lt;int&gt;();
+nums.Add("3");   // ❌
+</pre>
+
+<p class="bad">
+List&lt;int&gt; には int しか入らない
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+nums.Add(3);
+</pre>
+</div>
+</section>
+
+<section>
+<h2>Dictionary の型ミス</h2>
+
+<div class="box">
+<pre>
+Dictionary&lt;string, int&gt; scores;
+scores["A"] = "100";   // ❌
+</pre>
+
+<p class="bad">
+Value は int と宣言されている
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+scores["A"] = 100;
+</pre>
+</div>
+</section>
+
+<section>
+<h2>暗黙変換と明示変換</h2>
+
+<div class="box">
+<pre>
+int a = 3;
+float b = a;   // ⭕
+</pre>
+
+<p>
+int → float は自動変換
+</p>
+
+<pre>
+float x = 3.5f;
+int y = x;     // ❌
+</pre>
+
+<div class="arrow">↓ 明示的に</div>
+
+<pre>
+int y = (int)x;   // 小数切り捨て
+</pre>
+</div>
+</section>
+
+<section>
+<h2>自動改札ゲームでの実例</h2>
+
+<div class="box">
+<pre>
+bool canGo = routes[from];
+</pre>
+
+<p class="bad">
+routes[from] は List&lt;string&gt;
+</p>
+
+<div class="arrow">↓ 正解</div>
+
+<pre>
+bool canGo = routes[from].Contains(to);
+</pre>
+</div>
+</section>
+
+<section>
+<h2>防止の黄金ルール</h2>
+
+<div class="note">
+<ul>
+<li>変数宣言を必ず読む</li>
+<li>List&lt;T&gt; の T を意識</li>
+<li>if の中は必ず bool</li>
+<li>エラー文の型名を見る</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>クイズ</h2>
+
+<div class="box">
+<p><strong>Q1</strong></p>
+<pre>
+float f = "3.5";
+</pre>
+<p>なぜエラー？</p>
+
+<hr>
+
+<p><strong>Q2</strong></p>
+<pre>
+List&lt;string&gt; s;
+s.Add(5);
+</pre>
+<p>何が間違い？</p>
+</div>
+</section>
+
+</main>
+
+</body>
+</html>
