@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Unity＋C#講座【究極辞書・完全網羅版】</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- 共通CSS（後で css/style.css に分離予定） -->
+<style>
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --accent-soft:#dbeafe;
+  --text:#0f172a;
+  --muted:#64748b;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI","Noto Sans JP",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+header{
+  background:#020617;
+  color:white;
+  padding:32px 24px;
+}
+
+header h1{
+  margin:0 0 8px 0;
+  font-size:30px;
+}
+
+header p{
+  margin:0;
+  color:#c7d2fe;
+}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:28px;
+}
+
+.search-box{
+  margin:24px 0 36px;
+}
+
+.search-box input{
+  width:100%;
+  padding:14px 16px;
+  font-size:16px;
+  border-radius:12px;
+  border:1px solid #c7d2fe;
+}
+
+.section{
+  background:var(--card);
+  border-radius:16px;
+  padding:26px;
+  margin-bottom:32px;
+  box-shadow:0 12px 30px rgba(0,0,0,.06);
+}
+
+.section h2{
+  margin-top:0;
+  border-left:6px solid var(--accent);
+  padding-left:14px;
+}
+
+ul{
+  padding-left:20px;
+}
+
+li{
+  margin-bottom:10px;
+}
+
+a{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:500;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+.note{
+  background:var(--accent-soft);
+  padding:16px;
+  border-left:6px solid var(--accent);
+  border-radius:10px;
+  margin-top:16px;
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:32px 12px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Unity＋C#講座【究極辞書・完全網羅版】</h1>
+  <p>
+    Scratch経験者のための「調べれば必ず答えが書いてある」設計書
+  </p>
+</header>
+
+<main>
+
+<div class="search-box">
+  <input type="text" placeholder="🔍 用語・構文・エラー名を検索（※ search.js で実装予定）">
+</div>
+
+<div class="section">
+  <h2>📘 この辞書について</h2>
+  <ul>
+    <li>前提知識：なし</li>
+    <li>省略：一切しない</li>
+    <li>1行のコード＝1つの意味を必ず解説</li>
+    <li>読み物ではなく「調べるための辞書」</li>
+  </ul>
+  <div class="note">
+    Scratchで「なんとなく動かしていた部分」を、<br>
+    C#では<strong>言語として完全に理解する</strong>ことを目的としています。
+  </div>
+</div>
+
+<div class="section">
+  <h2>📖 基礎思想編</h2>
+  <ul>
+    <li><a href="chapters/01_philosophy.html">第1章：C#という言語の思想</a></li>
+    <li><a href="chapters/02_datatypes.html">第2章：データ型 完全辞書</a></li>
+    <li><a href="chapters/03_value_reference.html">第3章：値型と参照型（最重要）</a></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>📦 データ構造編</h2>
+  <ul>
+    <li><a href="chapters/04_list.html">第4章：List 完全解説（Scratch対応）</a></li>
+    <li><a href="chapters/05_dictionary.html">第5章：Dictionary 完全解説</a></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🧠 制御・ロジック編</h2>
+  <ul>
+    <li><a href="chapters/06_method.html">第6章：メソッド（引数・戻り値・bool関数）</a></li>
+    <li><a href="chapters/07_if.html">第7章：if文の真偽評価の流れ</a></li>
+    <li><a href="chapters/08_loop.html">第8章：for / foreach 完全分解</a></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🏗 クラス・Unity編</h2>
+  <ul>
+    <li><a href="chapters/09_class.html">第9章：class と MonoBehaviour</a></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🚨 エラー完全辞典</h2>
+  <ul>
+    <li><a href="chapters/10_error_index.html">エラー辞典 目次</a></li>
+    <li><a href="chapters/errors/nullreference.html">NullReferenceException</a></li>
+    <li><a href="chapters/errors/indexoutofrange.html">IndexOutOfRangeException</a></li>
+    <li><a href="chapters/errors/typeerror.html">型不一致エラー</a></li>
+    <li><a href="chapters/errors/new_miss.html">new 忘れエラー</a></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🎮 実戦：自動改札ゲーム</h2>
+  <ul>
+    <li>
+      <a href="game/ticket_gate_full.html">
+        自動改札ゲーム 実コード全文＋1行注釈
+      </a>
+    </li>
+  </ul>
+</div>
+
+</main>
+
+<footer>
+  Unity＋C#講座【究極辞書】｜この辞書は無限に拡張されます
+</footer>
+
+</body>
+</html>
